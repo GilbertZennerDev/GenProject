@@ -10,8 +10,10 @@ void	ft_set_values(char **av, t_data *d)
 	strcat(d->cpp, "/cpp");
 	d->java = strdup(av[1]);
 	strcat(d->java, "/java");
+	d->docker = strdup(av[1]);
+	strcat(d->docker, "/docker");
 	d->foldername = strdup(av[1]);
-	d->cmds = malloc(sizeof(char *) * 8);
+	d->cmds = malloc(sizeof(char *) * 9);
 	d->cmds[0] = strdup("mkdir");
 	d->cmds[1] = strdup("-p");
 	d->cmds[2] = strdup(d->foldername);
@@ -19,7 +21,8 @@ void	ft_set_values(char **av, t_data *d)
 	d->cmds[4] = strdup(d->c);
 	d->cmds[5] = strdup(d->cpp);
 	d->cmds[6] = strdup(d->java);
-	d->cmds[7] = NULL;
+	d->cmds[7] = strdup(d->docker);
+	d->cmds[8] = NULL;
 }
 
 void	ft_free_data(char **av, t_data *d)
@@ -32,7 +35,7 @@ void	ft_free_data(char **av, t_data *d)
 	free(d->cpp);
 	free(d->java);
 	free(d->foldername);
-	while (i < 8)
+	while (i < 9)
 		free(d->cmds[i++]);
 	free(d->cmds);
 }

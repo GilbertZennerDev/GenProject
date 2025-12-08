@@ -10,7 +10,8 @@ typedef struct s_data
 	char	*py;
 	pid_t	pid;
 	char	*cpp;
-	char	*java;
+	char	*java;	
 	char	**cmds;
+	char	*docker;
 	char	*foldername;
 }	t_data;

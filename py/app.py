@@ -6,5 +6,6 @@ def main():
 	ac = len(av)
 	if ac != 2: exit()
 	foldername = av[1]
-	sp.run(f"mkdir -p {foldername} {foldername}/py {foldername}/c {foldername}/cpp {foldername}/java", shell=True)
+	sp.run(f"mkdir -p {foldername} {foldername}/py {foldername}/c {foldername}/cpp\
+	{foldername}/java {foldername}/docker", shell=True)
 if __name__ == '__main__': main()
