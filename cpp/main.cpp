@@ -1,25 +1,17 @@
 #include "header.hpp"
 
-void	GenProj::ft_set_values(char **av, t_data *d)
+void	GenProj::ft_set_values_mkdir(char **av, t_data *d)
 {
-	d->c = strdup(av[1]);
-	strcat(d->c, "/c");
-	d->py = strdup(av[1]);
-	strcat(d->py, "/py");
-	d->cpp = strdup(av[1]);
-	strcat(d->cpp, "/cpp");
-	d->java = strdup(av[1]);
-	strcat(d->java, "/java");
+	d->py = std::string(av[1]) + "/py";
+	d->cpp = std::string(av[1]) + "/cpp";
 	d->foldername = strdup(av[1]);
-	d->cmds = malloc(sizeof(char *) * 8);
+	d->cmds = (char **)malloc(sizeof(char *) * 6);
 	d->cmds[0] = strdup("mkdir");
 	d->cmds[1] = strdup("-p");
 	d->cmds[2] = strdup(d->foldername);
-	d->cmds[3] = strdup(d->py);
-	d->cmds[4] = strdup(d->c);
-	d->cmds[5] = strdup(d->cpp);
-	d->cmds[6] = strdup(d->java);
-	d->cmds[7] = NULL;
+	d->cmds[3] = strdup(d->py.c_str());
+	d->cmds[4] = strdup(d->cpp.c_str());
+	d->cmds[5] = NULL;
 }
 
 void	GenProj::ft_free_data(char **av, t_data *d)
@@ -27,32 +19,33 @@ void	GenProj::ft_free_data(char **av, t_data *d)
 	unsigned int	i;
 
 	i = 0;
-	free(d->c);
-	free(d->py);
-	free(d->cpp);
-	free(d->java);
 	free(d->foldername);
-	while (i < 8)
+	while (d->cmds[i] != NULL)
 		free(d->cmds[i++]);
+	free(d->cmds[i++]);
 	free(d->cmds);
+}
+
+void	GenProj::ft_runfork(t_data d)
+{
+	pid_t	pid;
+
+	pid = fork();
+	if (pid == 0)
+		execvp(d.cmds[0], d.cmds);
+	else
+		wait(NULL);
 }
 
 int	main(int ac, char **av)
 {
 	t_data	d;
+	GenProj gp;
 
 	if (ac != 2)
 		return (1);
-	GenProj gp;
-	gp.ft_set_values(av, &d);
-	d.pid = fork();
-	if (d.pid == 0)
-		execvp(d.cmds[0], d.cmds);
-	else if (d.pid > 0)
-	{
-		wait(NULL);
-		std::cout << "Done\n";
-		gp.ft_free_data(av, &d);
-	}
+	gp.ft_set_values_mkdir(av, &d);
+	gp.ft_runfork(d);
+	gp.ft_free_data(av, &d);
 	return (0);
 }

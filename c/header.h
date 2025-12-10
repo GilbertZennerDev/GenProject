@@ -11,8 +11,5 @@ typedef struct s_data
 	char	*cpp;
 	char	*java;	
 	char	**cmds;
-	char	*dockersrc;
-	char	*dockerdest;
 	char	*foldername;
 }	t_data;
-
