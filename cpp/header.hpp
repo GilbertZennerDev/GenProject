@@ -1,17 +1,20 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <string>
+#include <vector>
 #include <string.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 
+using namespace std;
+
 typedef struct s_data
 {
-	std::string	py;
-	std::string	cpp;
-	char		**cmds;
-	std::vector	cmds_v;
-	char		*foldername;
+	string	py;
+	string	cpp;
+	char	**cmds;
+	vector<char *>	cmds_v;
+	char	*foldername;
 }	t_data;
 
 class GenProj
